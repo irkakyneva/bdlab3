@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BD Lab</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #1e1e2f;
+        color: #eaeaf0;
+    }
+
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 40px;
+        background: #2a2a40;
+        padding: 10px 20px;
+        border-bottom: 1px solid #3a3a5a;
+    }
+
+    .nav-section {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .nav-title {
+        font-size: 14px;
+        color: #aaa;
+        margin-right: 10px;
+    }
+
+    .nav-btn {
+        text-decoration: none;
+        color: #fff;
+        background: #3a3a5a;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+        background: #5a5aff;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        margin-top: 0;
+        color: #7aa2f7;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background: #2a2a40;
+    }
+
+    th, td {
+        padding: 8px 10px;
+        border: 1px solid #444;
+        text-align: left;
+    }
+
+    th {
+        background: #3a3a5a;
+        color: #bb9af7;
+    }
+
+    tr:hover td {
+        background: #333355;
+    }
+
+    select, button {
+        padding: 6px 10px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background: #2a2a40;
+        color: white;
+    }
+
+    button {
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
+    button:hover {
+        background: #5a5aff;
+    }
+
+    .divider {
+        height: 20px;
+        width: 1px;
+        background: #555;
+        margin: 0 10px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="nav-section">
+    <span class="nav-title">University DB</span>
+
+    <a class="nav-btn" href="/">Курсы</a>
+    <a class="nav-btn" href="/students/">Студенты</a>
+    <a class="nav-btn" href="/enrollments/">Оценки</a>
+
+    <div class="divider"></div>
+
+    <a class="nav-btn" href="/olap/course/">OLAP курсы</a>
+    <a class="nav-btn" href="/olap/student/">OLAP студенты</a>
+    <a class="nav-btn" href="/olap/year/">OLAP годы</a>
+    <a class="nav-btn" href="/olap/slice-course/">Срез курсы</a>
+    <a class="nav-btn" href="/olap/slice-student/">Срез студенты</a>
+    <a class="nav-btn" href="/olap/cube/">Куб</a>
+</div>
+
+<div class="nav-section">
+    <span class="nav-title">Train DB</span>
+
+    <a class="nav-btn" href="/trains/">Поездки</a>
+    <a class="nav-btn" href="/tickets/">Билеты</a>
+
+    <div class="divider"></div>
+
+    <a class="nav-btn" href="/train/olap/trips/">OLAP поездки</a>
+    <a class="nav-btn" href="/train/olap/passengers/">Пассажиры</a>
+    <a class="nav-btn" href="/train/olap/slice-trip/">Срез поездки</a>
+    <a class="nav-btn" href="/train/olap/slice-passenger/">Срез пассажира</a>
+    <a class="nav-btn" href="/train/olap/cube/">Куб</a>
+</div>
+
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

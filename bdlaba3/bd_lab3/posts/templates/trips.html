@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Поездки</h1>
+
+<table>
+<tr>
+    <th>Номер рейса</th>
+    <th>Город</th>
+    <th>Поезд</th>
+</tr>
+
+{% for t in trips %}
+
+<tr>
+    <td>{{ t.trip_number }}</td>
+    <td>{{ t.city }}</td>
+    <td>{{ t.train_number }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

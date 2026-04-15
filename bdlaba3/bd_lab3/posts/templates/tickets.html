@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Билеты</h1>
+
+<table>
+<tr>
+    <th>Рейс</th>
+    <th>Место</th>
+    <th>Фамилия</th>
+    <th>Цена</th>
+</tr>
+
+{% for t in tickets %}
+
+<tr>
+    <td>{{ t.trip.trip_number }}</td>
+    <td>{{ t.seat_number }}</td>
+    <td>{{ t.last_name }}</td>
+    <td>{{ t.price }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

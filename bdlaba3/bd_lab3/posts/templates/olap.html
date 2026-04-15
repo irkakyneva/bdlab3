@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ title|default:"OLAP данные" }}</h1>
+
+<table>
+<tr>
+    {% if data %}
+        {% for key in data.0.keys %}
+            <th>
+                {% if key == "Курс" %}Курс{% endif %}
+                {% if key == "Студент" %}Студент{% endif %}
+                {% if key == "Год" %}Год{% endif %}
+                {% if key == "Город" %}Город{% endif %}
+                {% if key == "Поезд" %}Поезд{% endif %}
+                {% if key == "Пассажир" %}Пассажир{% endif %}
+
+            {% if key == "Количество" %}Количество{% endif %}
+            {% if key == "Средняя_оценка" %}Средняя оценка{% endif %}
+            {% if key == "Средняя_цена" %}Средняя цена{% endif %}
+            {% if key == "Минимум" %}Минимум{% endif %}
+            {% if key == "Максимум" %}Максимум{% endif %}
+            {% if key == "Цена" %}Цена{% endif %}
+            {% if key == "Оценка" %}Оценка{% endif %}
+        </th>
+    {% endfor %}
+{% endif %}
+
+</tr>
+
+{% for row in data %}
+
+<tr>
+    {% for value in row.values %}
+        <td>
+            {% if value|floatformat:2 == value %}
+                {{ value|floatformat:2 }}
+            {% else %}
+                {{ value }}
+            {% endif %}
+        </td>
+    {% endfor %}
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

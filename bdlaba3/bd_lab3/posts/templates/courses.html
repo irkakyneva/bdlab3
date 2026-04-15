@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Курсы</h1>
+
+<table>
+<tr>
+    <th>Название курса</th>
+    <th>Описание</th>
+    <th>Кредиты</th>
+</tr>
+
+{% for c in courses %}
+
+<tr>
+    <td>{{ c.course_name }}</td>
+    <td>{{ c.description }}</td>
+    <td>{{ c.credits }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

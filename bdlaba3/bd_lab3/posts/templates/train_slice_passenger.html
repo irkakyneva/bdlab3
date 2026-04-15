@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Срез по пассажиру</h1>
+
+<form method="get">
+    <select name="last_name">
+        {% for n in names %}
+            <option value="{{ n }}">{{ n }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Показать</button>
+</form>
+
+<table>
+<tr>
+    <th>Город</th>
+    <th>Поезд</th>
+    <th>Место</th>
+    <th>Цена</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row.trip__city }}</td>
+    <td>{{ row.trip__train_number }}</td>
+    <td>{{ row.seat_number }}</td>
+    <td>{{ row.price }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
